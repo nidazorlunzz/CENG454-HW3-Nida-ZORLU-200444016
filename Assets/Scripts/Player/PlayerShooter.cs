@@ -20,10 +20,17 @@ public class PlayerShooter : MonoBehaviour
 
     void Shoot()
     {
-        GameObject bulletObject = bulletPool.GetObject();
-        bulletObject.transform.position = transform.position;
+        if (bulletPool == null) return;
 
-        Bullet bullet = bulletObject.GetComponent<Bullet>();
-        bullet.Fire(Vector2.up);
+        GameObject bulletObject =
+            bulletPool.GetObject();
+
+        bulletObject.transform.position =
+            transform.position + Vector3.right * 1.5f;
+
+        Bullet bullet =
+            bulletObject.GetComponent<Bullet>();
+
+        bullet.Fire(Vector2.right);
     }
 }
